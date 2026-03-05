@@ -1,0 +1,369 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "GuestConfiguration Firmware",
+    "version": "2026-03-01-preview",
+    "description": "Microsoft.GuestConfiguration Firmware management API.",
+    "x-typespec-generated": [
+      {
+        "emitter": "@azure-tools/typespec-autorest"
+      }
+    ]
+  },
+  "schemes": [
+    "https"
+  ],
+  "host": "management.azure.com",
+  "produces": [
+    "application/json"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "security": [
+    {
+      "azure_auth": [
+        "user_impersonation"
+      ]
+    }
+  ],
+  "securityDefinitions": {
+    "azure_auth": {
+      "type": "oauth2",
+      "description": "Azure Active Directory OAuth2 Flow.",
+      "flow": "implicit",
+      "authorizationUrl": "https://login.microsoftonline.com/common/oauth2/authorize",
+      "scopes": {
+        "user_impersonation": "impersonate your user account"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Operations"
+    },
+    {
+      "name": "FirmwareResources"
+    },
+    {
+      "name": "DeviceInfoResources"
+    }
+  ],
+  "paths": {
+    "/providers/Microsoft.GuestConfiguration/operations": {
+      "get": {
+        "operationId": "Operations_List",
+        "tags": [
+          "Operations"
+        ],
+        "description": "List the operations for the provider",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/OperationListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "listOperations": {
+            "$ref": "./examples/listOperations.json"
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/providers/Microsoft.GuestConfiguration/firmwareResources": {
+      "get": {
+        "operationId": "FirmwareResources_ListBySubscription",
+        "tags": [
+          "FirmwareResources"
+        ],
+        "description": "Lists firmware inventory resources by subscription.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/FirmwareResourceListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "FirmwareResources_ListBySubscription": {
+            "$ref": "./examples/FirmwareResources_ListBySubscription.json"
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.GuestConfiguration/deviceInformation/default": {
+      "get": {
+        "operationId": "DeviceInfoResources_Get",
+        "tags": [
+          "DeviceInfoResources"
+        ],
+        "description": "Gets the device information singleton resource.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/DeviceInfo"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "DeviceInfoResources_Get": {
+            "$ref": "./examples/DeviceInfoResources_Get.json"
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.GuestConfiguration/firmwareResources": {
+      "get": {
+        "operationId": "FirmwareResources_ListByResourceGroup",
+        "tags": [
+          "FirmwareResources"
+        ],
+        "description": "Lists firmware inventory resources by resource group.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/FirmwareResourceListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "FirmwareResources_ListByResourceGroup": {
+            "$ref": "./examples/FirmwareResources_ListByResourceGroup.json"
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.GuestConfiguration/firmwareResources/{name}": {
+      "get": {
+        "operationId": "FirmwareResources_Get",
+        "tags": [
+          "FirmwareResources"
+        ],
+        "description": "Gets a firmware inventory resource by name.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "description": "The firmware resource name. This value matches the firmware class GUID.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/FirmwareResource"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "FirmwareResources_Get": {
+            "$ref": "./examples/FirmwareResources_Get.json"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "DeviceInfo": {
+      "type": "object",
+      "description": "Device information singleton resource.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/DeviceInformation",
+          "description": "The resource-specific properties for this resource."
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ProxyResource"
+        }
+      ]
+    },
+    "DeviceInformation": {
+      "type": "object",
+      "description": "Inventory details about the device, including firmware and platform metadata.",
+      "properties": {
+        "manufacturer": {
+          "type": "string",
+          "description": "Manufacturer name of the device.",
+          "readOnly": true
+        },
+        "productName": {
+          "type": "string",
+          "description": "Product or model name of the device.",
+          "readOnly": true
+        },
+        "biosVersion": {
+          "type": "string",
+          "description": "BIOS version string for the device. This value is free-form and may contain core and OEM version information.",
+          "readOnly": true
+        },
+        "biosReleaseDate": {
+          "type": "string",
+          "description": "BIOS release date string in mm/dd/yy or mm/dd/yyyy format. If a 2-digit year is provided, it represents 19yy.",
+          "readOnly": true
+        }
+      }
+    },
+    "FirmwareResource": {
+      "type": "object",
+      "description": "Firmware inventory resource.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/FirmwareResourceProperties",
+          "description": "The resource-specific properties for this resource."
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ProxyResource"
+        }
+      ]
+    },
+    "FirmwareResourceListResult": {
+      "type": "object",
+      "description": "The response of a FirmwareResource list operation.",
+      "properties": {
+        "value": {
+          "type": "array",
+          "description": "The FirmwareResource items on this page",
+          "items": {
+            "$ref": "#/definitions/FirmwareResource"
+          }
+        },
+        "nextLink": {
+          "type": "string",
+          "format": "uri",
+          "description": "The link to the next page of items"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "FirmwareResourceProperties": {
+      "type": "object",
+      "description": "Firmware inventory details for the device.",
+      "properties": {
+        "firmwareClass": {
+          "type": "string",
+          "description": "Unique identifier of the firmware resource.",
+          "readOnly": true
+        },
+        "firmwareVersion": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Current version of the firmware resource. Larger numeric values indicate newer releases.",
+          "readOnly": true
+        },
+        "lowestSupportedVersion": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Lowest firmware version supported for rollback on this system/device.",
+          "readOnly": true
+        },
+        "capsuleFlags": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Flags that describe firmware update behavior.",
+          "readOnly": true
+        }
+      },
+      "required": [
+        "firmwareClass"
+      ]
+    }
+  },
+  "parameters": {}
+}

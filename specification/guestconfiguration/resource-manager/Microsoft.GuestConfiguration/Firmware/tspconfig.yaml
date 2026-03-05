@@ -1,0 +1,48 @@
+parameters:
+  "service-dir":
+    default: "sdk/guestconfiguration"
+emit:
+  - "@azure-tools/typespec-autorest"
+options:
+  "@azure-tools/typespec-autorest":
+    omit-unreachable-types: true
+    emitter-output-dir: "{project-root}"
+    output-file: "{version-status}/{version}/guestconfiguration-firmware.json"
+    examples-dir: "{project-root}/examples"
+    arm-types-dir: "{project-root}/../../../../common-types/resource-management"
+  "@azure-tools/typespec-python":
+    service-dir: "sdk/guestconfiguration"
+    emitter-output-dir: "{output-dir}/{service-dir}/azure-mgmt-guestconfigurationfirmware"
+    namespace: "azure.mgmt.guestconfigurationfirmware"
+    generate-test: true
+    generate-sample: true
+    flavor: "azure"
+  "@azure-tools/typespec-java":
+    emitter-output-dir: "{output-dir}/{service-dir}/azure-resourcemanager-guestconfiguration-firmware"
+    namespace: "com.azure.resourcemanager.guestconfiguration.firmware"
+    service-name: "GuestConfiguration Firmware"
+    flavor: azure
+  "@azure-tools/typespec-ts":
+    service-dir: sdk/guestconfiguration
+    emitter-output-dir: "{output-dir}/{service-dir}/arm-guestconfiguration-firmware"
+    flavor: "azure"
+    experimental-extensible-enums: true
+    package-details:
+      name: "@azure/arm-guestconfiguration-firmware"
+  "@azure-tools/typespec-go":
+    service-dir: "sdk/resourcemanager/guestconfiguration"
+    emitter-output-dir: "{output-dir}/{service-dir}/armguestconfigurationfirmware"
+    module: "github.com/Azure/azure-sdk-for-go/{service-dir}/armguestconfigurationfirmware"
+    fix-const-stuttering: true
+    flavor: "azure"
+    generate-samples: true
+    generate-fakes: true
+    head-as-boolean: true
+    inject-spans: true
+  "@azure-typespec/http-client-csharp-mgmt":
+    namespace: "Azure.ResourceManager.GuestConfiguration.Firmware"
+    emitter-output-dir: "{output-dir}/{service-dir}/{namespace}"
+    enable-wire-path-attribute: true
+linter:
+  extends:
+    - "@azure-tools/typespec-azure-rulesets/resource-manager"

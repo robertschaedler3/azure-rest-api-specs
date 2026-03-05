@@ -1,0 +1,51 @@
+{
+  "parameters": {
+    "api-version": "2026-03-01-preview"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "value": [
+          {
+            "name": "Microsoft.GuestConfiguration/firmwareResources/read",
+            "display": {
+              "provider": "Microsoft GuestConfiguration",
+              "resource": "FirmwareResources",
+              "operation": "Get firmware resource",
+              "description": "Gets a firmware inventory resource."
+            }
+          },
+          {
+            "name": "Microsoft.GuestConfiguration/firmwareResources/listByResourceGroup/action",
+            "display": {
+              "provider": "Microsoft GuestConfiguration",
+              "resource": "FirmwareResources",
+              "operation": "List firmware resources by resource group",
+              "description": "Lists firmware inventory resources in a resource group."
+            }
+          },
+          {
+            "name": "Microsoft.GuestConfiguration/firmwareResources/listBySubscription/action",
+            "display": {
+              "provider": "Microsoft GuestConfiguration",
+              "resource": "FirmwareResources",
+              "operation": "List firmware resources by subscription",
+              "description": "Lists firmware inventory resources in a subscription."
+            }
+          },
+          {
+            "name": "Microsoft.GuestConfiguration/deviceInfo/read",
+            "display": {
+              "provider": "Microsoft GuestConfiguration",
+              "resource": "DeviceInfo",
+              "operation": "Get device info",
+              "description": "Gets the device information singleton resource."
+            }
+          }
+        ]
+      }
+    }
+  },
+  "operationId": "Operations_List",
+  "title": "listOperations"
+}
