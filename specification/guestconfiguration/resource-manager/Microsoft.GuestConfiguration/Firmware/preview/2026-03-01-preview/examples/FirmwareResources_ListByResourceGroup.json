@@ -1,0 +1,28 @@
+{
+  "parameters": {
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "myResourceGroup",
+    "api-version": "2026-03-01-preview"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "value": [
+          {
+            "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.GuestConfiguration/firmwareResources/f8b6ecb0-17e7-4f6f-86a5-4d56c8f9d7c1",
+            "name": "f8b6ecb0-17e7-4f6f-86a5-4d56c8f9d7c1",
+            "type": "Microsoft.GuestConfiguration/firmwareResources",
+            "properties": {
+              "firmwareClass": "f8b6ecb0-17e7-4f6f-86a5-4d56c8f9d7c1",
+              "firmwareVersion": 196610,
+              "lowestSupportedVersion": 131072,
+              "capsuleFlags": 32784
+            }
+          }
+        ]
+      }
+    }
+  },
+  "operationId": "FirmwareResources_ListByResourceGroup",
+  "title": "FirmwareResources_ListByResourceGroup"
+}
